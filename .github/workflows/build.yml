@@ -4,9 +4,13 @@ on:
     paths:
       - '.github/workflows/build.yml'
   workflow_dispatch:
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 25
     env:
       SKIP_CODESIGN: "1"
     steps:
